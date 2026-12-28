@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210d1b">
+<title>Happy New Year, Merna ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+:root{--wine:#641d39;--rose:#e9a6b7;--cream:#fff5e8;--gold:#e7c58b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at 50% 0%,#57213d 0,#260f20 48%,#100910 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 37px}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px 16px;position:relative}
+.panel{width:min(100%,520px);text-align:center;position:relative;z-index:2}
+.eyebrow{color:var(--gold);letter-spacing:5px;font:600 13px 'Playfair Display',serif}
+h1{font:700 clamp(38px,10vw,58px) 'Playfair Display',serif;margin:12px 0;color:#ffe4d2;text-shadow:0 4px 25px #e46a9660;direction:ltr}
+.subtitle{color:#f3cbd5;margin:0 0 28px}
+.glass{background:#ffffff0d;border:1px solid #ffffff25;backdrop-filter:blur(12px);border-radius:28px;padding:30px 24px;box-shadow:0 20px 70px #0006}
+.lock{font-size:44px;margin-bottom:8px}
+input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid #d9a3b5;background:#fff8f2;color:#4a1b30;font:600 18px 'Cairo';text-align:center;outline:none}
+button{font-family:'Cairo';cursor:pointer;border:0;border-radius:999px;padding:13px 27px;font-size:16px;font-weight:700;transition:transform .2s,filter .2s}
+.primary{margin-top:16px;color:#381326;background:linear-gradient(135deg,#ffe5c6,#e9a6b7);box-shadow:0 8px 25px #e9a6b744}
+button:active{transform:scale(.96)}
+.error{color:#ffb6c5;min-height:25px;margin:9px 0 0}
+.hidden{display:none!important}
+.envelope-wrap{margin:22px auto 0;max-width:340px}
+.envelope{width:190px;height:132px;margin:25px auto 18px;position:relative;background:linear-gradient(145deg,#f7d9c8,#d98da6);border-radius:8px;box-shadow:0 15px 40px #0006;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#762b49;font-size:43px}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,#c77b96 50%,transparent 51%),linear-gradient(-35deg,transparent 49%,#e9b4bd 50%,transparent 51%);border-radius:8px}
+.seal{position:absolute;z-index:1;background:#8c294d;color:#ffe9d8;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;box-shadow:0 3px 9px #0003}
+.tap{color:#f4cbd5;font-size:14px}
+.letter{background:linear-gradient(145deg,#fff8e9,#f5e4ce);color:#38202a;border-radius:8px;padding:clamp(22px,5vw,38px);text-align:center;box-shadow:0 18px 60px #0008;border:7px double #d8c4a8;position:relative}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid #d8c4a8;pointer-events:none}
+.letter h2{color:#762b49;font-size:28px;margin:0 0 18px}
+.letter p{font-size:clamp(16px,4vw,19px);line-height:2.05;margin:0 0 10px;position:relative}
+.signature{font-weight:800;color:#762b49;font-size:24px;margin-top:22px}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px auto 0;min-height:58px;position:relative}
+.yes{background:linear-gradient(135deg,#ffe5c6,#e9a6b7);color:#45152d}
+.no{background:#ffffff18;border:1px solid #ffffff55;color:#fff;position:relative}
+.note{color:#f5cbd5;font-size:13px;margin-top:16px}
+#success{margin-top:20px;color:#ffe2e9;font-size:20px;font-weight:700}
+.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:floatUp linear forwards;opacity:.8}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.footer{margin-top:25px;color:#c89cac;font-size:12px}
+audio{display:none}
+@media(max-width:420px){.glass{padding:25px 18px}.letter{padding:23px 16px}.actions{gap:9px}}
+</style>
+</head>
+<body>
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
+<main class="center">
+  <section class="panel" id="passwordScreen">
+    <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+    <h1>Happy New Year</h1>
+    <p class="subtitle">في مفاجأة صغيرة مستنياكي يا ميرنا ❤️</p>
+    <div class="glass">
+      <div class="lock">🔐</div>
+      <h2>قبل ما تفتحي الهدية...</h2>
+      <p>اكتبي الباسورد عشان توصلي لجوابك</p>
+      <input id="password" type="password" placeholder="اكتبي الباسورد هنا" autocomplete="off">
+      <button class="primary" id="unlock">افتحي الهدية ❤️</button>
+      <div class="error" id="error"></div>
+    </div>
+    <div class="footer">Made with love ✨</div>
+  </section>
+
+  <section class="panel hidden" id="giftScreen">
+    <div class="eyebrow">JUST FOR YOU</div>
+    <h1>Happy New Year</h1>
+    <p class="subtitle">كل سنة وإنتي أحلى حاجة ❤️</p>
+    <div class="glass envelope-wrap">
+      <div class="envelope" id="openLetter" role="button" tabindex="0" aria-label="افتحي الجواب">
+        <span class="seal">♥</span>💌
+      </div>
+      <div class="tap">دوسي على الجواب عشان تفتحيه</div>
+    </div>
+    <div class="footer">A letter from Youhanna ❤️</div>
+  </section>
+
+  <section class="panel hidden" id="letterScreen">
+    <div class="eyebrow">A NEW YEAR, A NEW MEMORY</div>
+    <h1>Happy New Year</h1>
+    <article class="letter">
+      <h2>ميرنا ❤️</h2>
+      <p>السنه دي جريت بسرعه بس احلي ما فيها انك كنتي فيها</p>
+      <p>اي نعم حصل فيها مشاكل كتير اوي وعدناها مع بعض ♥️</p>
+      <p>شكرا علي كل حاجه حلوه عملتيها معايا و علي كل مره وقفتي جنبي فيها</p>
+      <p>بجد مبسوط اوي انك في حياتي و انك اقرب حد ليا ♥️♥️</p>
+      <p>وان شاء الله السنه دي هتكون حلوه علينا و نفضل كده نرخم علي بعض</p>
+      <p><b>happy new year</b></p>
+      <p>وان شاء الله نكون مع بعض علي طول 🥹♥️</p>
+      <div class="signature">يوحنا</div>
+    </article>
+    <div class="actions" id="actions">
+      <button class="yes" id="yesBtn">نكمل ❤️</button>
+      <button class="no" id="noBtn">مش هنكمل 🙈</button>
+    </div>
+    <div id="success" class="hidden">كنت عارف إنك هتختاري نكمل 🥹❤️<br>كل سنة وإنتي معايا يا ميرنا!</div>
+    <div class="note">🎵 الأغنية هتشتغل مع فتح الجواب</div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){['passwordScreen','giftScreen','letterScreen'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+function hearts(count=18){for(let i=0;i<count;i++){const h=document.createElement('span');h.className='heart';h.textContent=['❤️','💗','💕','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),9500)}}
+$('unlock').addEventListener('click',()=>{if($('password').value.trim().toLowerCase()==='merna'){show('giftScreen');$('error').textContent='';hearts(22)}else{$('error').textContent='الباسورد مش مظبوط، جربي تاني ❤️';$('password').value='';$('password').focus()}});
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
+function openLetter(){show('letterScreen');const song=$('song');song.play().catch(()=>{$('song').controls=true;$('song').style.display='block'});hearts(35)}
+$('openLetter').addEventListener('click',openLetter);
+$('openLetter').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+const no=$('noBtn');
+function moveNo(){const area=$('actions').getBoundingClientRect();const maxX=Math.max(0,Math.min(150,area.width/2-55));const maxY=65;no.style.transform=`translate(${(Math.random()*2-1)*maxX}px, ${(Math.random()*2-1)*maxY}px)`;}
+no.addEventListener('pointerenter',moveNo);
+no.addEventListener('touchstart',e=>{e.preventDefault();moveNo()},{passive:false});
+no.addEventListener('click',e=>{e.preventDefault();moveNo()});
+$('yesBtn').addEventListener('click',()=>{$('success').classList.remove('hidden');hearts(45);$('yesBtn').textContent='دايمًا سوا ❤️';});
+setInterval(()=>{if(!$('letterScreen').classList.contains('hidden'))hearts(2)},6500);
+</script>
+</body>
+</html>
